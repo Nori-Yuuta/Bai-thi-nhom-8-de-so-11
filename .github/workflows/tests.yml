@@ -1,0 +1,44 @@
+name: Automated Tests CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+defaults:
+  run:
+    working-directory: Source gốc/StarterCode_De_11/SauceDemo.Exam.De11
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore & Build
+        run: dotnet build --configuration Release
+
+      - name: Run NUnit Tests (Headless)
+        env:
+          HEADLESS: "true"
+        run: >
+          dotnet test --no-build --configuration Release
+          --logger "trx;LogFileName=test-results.trx"
+          --results-directory ./TestResults
+
+      - name: Upload Test Results (.trx)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-trx
+          path: |
+            Source gốc/StarterCode_De_11/SauceDemo.Exam.De11/TestResults/**/*.trx
+            Source gốc/StarterCode_De_11/SauceDemo.Exam.De11/screenshots/**
+          if-no-files-found: warn

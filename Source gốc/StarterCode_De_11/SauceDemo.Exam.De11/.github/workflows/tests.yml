@@ -1,6 +1,3 @@
-# TODO (Thành viên 4 - Y9):
-# Hoàn thiện workflow này để tự động chạy test trên GitHub Actions khi push và mở Pull Request vào main.
-# Lưu ý: chạy Chrome headless (HEADLESS=true), xuất file báo cáo .trx và upload artifact.
 name: Automated Tests CI
 
 on:
@@ -32,4 +29,12 @@ jobs:
           --logger "trx;LogFileName=test-results.trx"
           --results-directory ./TestResults
 
-      # TODO: Thêm bước actions/upload-artifact@v4 để đính kèm TestResults và screenshots khi có lỗi
+      - name: Upload Test Results (.trx)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-trx
+          path: |
+            ./TestResults/**/*.trx
+            ./screenshots/**
+          if-no-files-found: warn

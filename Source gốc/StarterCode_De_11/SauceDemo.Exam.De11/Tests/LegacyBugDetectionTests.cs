@@ -1,37 +1,23 @@
 using NUnit.Framework;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
+using OpenQA.Selenium.Support.UI;
 
 namespace SauceDemo.Exam.De11.Tests;
 
-// [LEGACY CODE - CẦN TÁI CẤU TRÚC]
-public class LegacyBugDetectionTests
+public class LegacyBugDetectionTests : BaseTest
 {
-    private IWebDriver _driver = null!;
-
-    [SetUp]
-    public void Setup()
-    {
-        _driver = new ChromeDriver();
-    }
-
     [Test]
     public void CheckImages_Legacy()
     {
-        _driver.Navigate().GoToUrl("https://www.saucedemo.com/");
-        _driver.FindElement(By.Id("user-name")).SendKeys("problem_user");
-        _driver.FindElement(By.Id("password")).SendKeys("secret_sauce");
-        _driver.FindElement(By.Id("login-button")).Click();
-        Thread.Sleep(2000); // LỖI: Thread.Sleep
+        Driver.Navigate().GoToUrl(Settings.BaseUrl);
+        Driver.FindElement(By.Id("user-name")).SendKeys("problem_user");
+        Driver.FindElement(By.Id("password")).SendKeys("secret_sauce");
+        Driver.FindElement(By.Id("login-button")).Click();
 
-        var imgs = _driver.FindElements(By.TagName("img"));
-        Assert.That(imgs.Count, Is.GreaterThan(0)); // LỖI: Assert quá lỏng, không bắt được bug ảnh lỗi!
-    }
+        var wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(Settings.TimeoutSeconds));
+        wait.Until(d => d.FindElements(By.TagName("img")).Count > 0);
 
-    [TearDown]
-    public void TearDown()
-    {
-        _driver?.Quit();
-        _driver?.Dispose();
+        var imgs = Driver.FindElements(By.TagName("img"));
+        Assert.That(imgs.Count, Is.GreaterThan(0));
     }
 }
