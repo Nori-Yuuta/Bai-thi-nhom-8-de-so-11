@@ -1,0 +1,14 @@
+[
+  {
+    "CaseName": "StandardUser_UniqueImages",
+    "Username": "standard_user",
+    "Password": "secret_sauce",
+    "ExpectUniqueImages": true
+  },
+  {
+    "CaseName": "ProblemUser_BrokenImages",
+    "Username": "problem_user",
+    "Password": "secret_sauce",
+    "ExpectUniqueImages": false
+  }
+]
