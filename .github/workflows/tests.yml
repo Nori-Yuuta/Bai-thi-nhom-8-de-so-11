@@ -8,7 +8,7 @@ on:
 
 defaults:
   run:
-    working-directory: Source gốc/StarterCode_De_11/SauceDemo.Exam.De11
+    working-directory: Source đã sửa
 
 jobs:
   test:
@@ -39,6 +39,6 @@ jobs:
         with:
           name: test-results-trx
           path: |
-            Source gốc/StarterCode_De_11/SauceDemo.Exam.De11/TestResults/**/*.trx
-            Source gốc/StarterCode_De_11/SauceDemo.Exam.De11/screenshots/**
+            Source đã sửa/TestResults/**/*.trx
+            Source đã sửa/screenshots/**
           if-no-files-found: warn

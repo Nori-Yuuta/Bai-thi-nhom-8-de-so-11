@@ -1,6 +1,4 @@
 using NUnit.Framework;
-using NUnit.Framework.Interfaces;
-using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 using SauceDemo.Exam.De11.Pages;
 
@@ -11,36 +9,13 @@ namespace SauceDemo.Exam.De11.Tests;
 /// - Kế thừa BaseTest, loại bỏ hoàn toàn Thread.Sleep và XPath dài.
 /// - Áp dụng Page Object Model (LoginPage, InventoryPage, CartPage, CheckoutStepOnePage) cùng WebDriverWait.
 /// - Phát hiện bug thực tế trên problem_user so với standard_user (trùng ảnh sl-404, mất giá trị Last Name ở Checkout Step 1).
-/// - Tự động chụp ảnh bằng chứng lưu vào screenshots/ trong TearDown khi test fail hoặc phát hiện bug.
+/// - Tự động chụp ảnh bằng chứng lưu vào screenshots/ trong BaseTearDown khi test fail hoặc phát hiện bug.
 /// </summary>
 [TestFixture]
 public class LegacyBugDetectionTests : BaseTest
 {
     private const string DefaultPassword = "secret_sauce";
     private const string SampleProductSlug = "sauce-labs-backpack";
-
-    private bool _bugDetected;
-    private string _evidenceTag = string.Empty;
-
-    [SetUp]
-    public void ResetBugTracking()
-    {
-        _bugDetected = false;
-        _evidenceTag = string.Empty;
-    }
-
-    [TearDown]
-    public void CaptureEvidenceOnFailureOrBug()
-    {
-        var outcome = TestContext.CurrentContext.Result.Outcome.Status;
-        if (outcome == TestStatus.Failed || _bugDetected)
-        {
-            var tag = outcome == TestStatus.Failed
-                ? "failed"
-                : (string.IsNullOrWhiteSpace(_evidenceTag) ? "bug" : _evidenceTag);
-            CaptureScreenshot(tag);
-        }
-    }
 
     [Test]
     public void CheckProductImages_StandardUser_AllSixImagesAreUnique()
@@ -72,8 +47,7 @@ public class LegacyBugDetectionTests : BaseTest
 
         if (uniqueSources.Count < imageSources.Count || brokenSl404Count > 0)
         {
-            _bugDetected = true;
-            _evidenceTag = "problem_user_sl404_images";
+            MarkBugDetected("problem_user_sl404_images");
         }
 
         TestContext.Progress.WriteLine(
@@ -131,8 +105,7 @@ public class LegacyBugDetectionTests : BaseTest
 
         if (!string.Equals(actualLastName, expectedLastName, StringComparison.Ordinal))
         {
-            _bugDetected = true;
-            _evidenceTag = "problem_user_lastname_bug";
+            MarkBugDetected("problem_user_lastname_bug");
         }
 
         TestContext.Progress.WriteLine(
@@ -172,47 +145,5 @@ public class LegacyBugDetectionTests : BaseTest
     {
         var wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(Settings.TimeoutSeconds));
         return wait.Until(d => d.Url.Contains(partialUrl, StringComparison.OrdinalIgnoreCase));
-    }
-
-    private void CaptureScreenshot(string tag)
-    {
-        if (Driver is not ITakesScreenshot screenshotTaker)
-        {
-            return;
-        }
-
-        var screenshotsDir = ResolveScreenshotsDirectory();
-        Directory.CreateDirectory(screenshotsDir);
-
-        var safeTestName = SanitizeFileName(TestContext.CurrentContext.Test.MethodName ?? TestContext.CurrentContext.Test.Name);
-        var safeTag = SanitizeFileName(tag);
-        var fileName = $"{safeTestName}_{safeTag}_{DateTime.Now:yyyyMMdd_HHmmss_fff}.png";
-        var filePath = Path.Combine(screenshotsDir, fileName);
-
-        screenshotTaker.GetScreenshot().SaveAsFile(filePath);
-        TestContext.AddTestAttachment(filePath);
-        TestContext.Progress.WriteLine($"[SHOT]  Saved screenshot: {filePath}");
-    }
-
-    private static string ResolveScreenshotsDirectory()
-    {
-        var dir = new DirectoryInfo(TestContext.CurrentContext.TestDirectory);
-        while (dir is not null)
-        {
-            if (dir.GetFiles("*.csproj").Length > 0)
-            {
-                return Path.Combine(dir.FullName, "screenshots");
-            }
-            dir = dir.Parent;
-        }
-
-        return Path.Combine(TestContext.CurrentContext.TestDirectory, "screenshots");
-    }
-
-    private static string SanitizeFileName(string raw)
-    {
-        var invalidChars = Path.GetInvalidFileNameChars();
-        var cleaned = new string(raw.Select(c => invalidChars.Contains(c) ? '_' : c).ToArray());
-        return cleaned.Replace(' ', '_');
     }
 }

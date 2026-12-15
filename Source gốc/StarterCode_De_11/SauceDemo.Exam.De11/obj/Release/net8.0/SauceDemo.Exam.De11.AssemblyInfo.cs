@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SauceDemo.Exam.De11")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6ba42cb44e0fc0cbb25a1a35b21b027de2eba611")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a2db2aadb440d801cdf92bd32d4b79ded8ccd979")]
 [assembly: System.Reflection.AssemblyProductAttribute("SauceDemo.Exam.De11")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SauceDemo.Exam.De11")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
