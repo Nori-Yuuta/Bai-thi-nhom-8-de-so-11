@@ -1,0 +1,66 @@
+[
+  {
+    "CaseName": "StandardUser_Images_Unique",
+    "Username": "standard_user",
+    "Password": "secret_sauce",
+    "TestCase": "ImagesUnique",
+    "ExpectedBug": false,
+    "Description": "standard_user: 6 ảnh sản phẩm phải unique src"
+  },
+  {
+    "CaseName": "ProblemUser_Images_Duplicated",
+    "Username": "problem_user",
+    "Password": "secret_sauce",
+    "TestCase": "ImagesDuplicated",
+    "ExpectedBug": true,
+    "Description": "problem_user: ảnh bị trùng sl-404 (bug thật)"
+  },
+  {
+    "CaseName": "VisualUser_Images_Unique",
+    "Username": "visual_user",
+    "Password": "secret_sauce",
+    "TestCase": "ImagesUnique",
+    "ExpectedBug": false,
+    "Description": "visual_user: ảnh phải unique src"
+  },
+  {
+    "CaseName": "StandardUser_CheckoutLastName_Persist",
+    "Username": "standard_user",
+    "Password": "secret_sauce",
+    "TestCase": "CheckoutLastNamePersist",
+    "ExpectedBug": false,
+    "Description": "standard_user: Last Name giữ giá trị sau khi nhập"
+  },
+  {
+    "CaseName": "ProblemUser_CheckoutLastName_Bug",
+    "Username": "problem_user",
+    "Password": "secret_sauce",
+    "TestCase": "CheckoutLastNameBug",
+    "ExpectedBug": true,
+    "Description": "problem_user: Last Name không giữ giá trị (bug thật)"
+  },
+  {
+    "CaseName": "VisualUser_CheckoutLastName_Persist",
+    "Username": "visual_user",
+    "Password": "secret_sauce",
+    "TestCase": "CheckoutLastNamePersist",
+    "ExpectedBug": false,
+    "Description": "visual_user: Last Name giữ giá trị"
+  },
+  {
+    "CaseName": "StandardUser_RemoveFromCart",
+    "Username": "standard_user",
+    "Password": "secret_sauce",
+    "TestCase": "RemoveFromCart",
+    "ExpectedBug": false,
+    "Description": "standard_user: xóa sản phẩm khỏi giỏ thành công"
+  },
+  {
+    "CaseName": "ProblemUser_RemoveFromCart_Bug",
+    "Username": "problem_user",
+    "Password": "secret_sauce",
+    "TestCase": "RemoveFromCartBug",
+    "ExpectedBug": true,
+    "Description": "problem_user: xóa sản phẩm khỏi giỏ (bug thật nếu có)"
+  }
+]
