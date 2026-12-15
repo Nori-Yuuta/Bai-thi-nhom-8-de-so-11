@@ -48,5 +48,39 @@ public abstract class BasePage
 
     protected string GetText(By locator) => WaitVisible(locator).Text;
 
-    // TODO (Nhóm mở rộng): bổ sung WaitInvisible, WaitUrlContains, SelectByValue... nếu cần.
+    protected string GetAttribute(By locator, string attributeName)
+        => WaitVisible(locator).GetAttribute(attributeName) ?? string.Empty;
+
+    protected IReadOnlyCollection<IWebElement> WaitAllVisible(By locator)
+    {
+        return Wait.Until(d =>
+        {
+            var els = d.FindElements(locator);
+            return (els.Count > 0 && els.All(e => e.Displayed)) ? els : null!;
+        });
+    }
+
+    protected bool WaitInvisible(By locator)
+    {
+        return Wait.Until(d =>
+        {
+            var els = d.FindElements(locator);
+            return els.Count == 0 || els.All(e => !e.Displayed);
+        });
+    }
+
+    protected bool WaitUrlContains(string partialUrl)
+        => Wait.Until(d => d.Url.Contains(partialUrl, StringComparison.OrdinalIgnoreCase));
+
+    protected bool IsElementDisplayed(By locator)
+    {
+        var els = Driver.FindElements(locator);
+        return els.Count > 0 && els[0].Displayed;
+    }
+
+    protected void SelectByValue(By locator, string value)
+    {
+        var select = new SelectElement(WaitVisible(locator));
+        select.SelectByValue(value);
+    }
 }
