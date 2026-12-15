@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="1351f587-523a-4f64-b210-fd25d864d086" name="sukap@TUNGBACH 2026-12-15 13:00:22" runUser="TUNGBACH\sukap" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-15T13:00:22.6262497+07:00" queuing="2026-12-15T13:00:22.6262505+07:00" start="2026-12-15T13:00:18.7370783+07:00" finish="2026-12-15T13:00:22.6363747+07:00" />
+  <TestSettings name="default" id="c1bd375e-5104-4f20-a42b-556603e9b06b">
+    <Deployment runDeploymentRoot="sukap_TUNGBACH_2026-12-15_13_00_22" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="7324e412-b719-4c29-a541-ff79f7cc4f50" testId="eadc418e-a36a-4222-76b3-f46fb0b680db" testName="CheckImages_Legacy" computerName="TUNGBACH" duration="00:00:01.9332570" startTime="2026-12-15T13:00:20.5091019+07:00" endTime="2026-12-15T13:00:22.4421015+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7324e412-b719-4c29-a541-ff79f7cc4f50">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : session not created: Chrome failed to start: crashed.&#xD;
+  (session not created: DevToolsActivePort file doesn't exist)&#xD;
+  (The process started from chrome location C:\Program Files\Google\Chrome\Application\chrome.exe is no longer running, so ChromeDriver is assuming that Chrome has crashed.) (SessionNotCreated)</Message>
+          <StackTrace>   at OpenQA.Selenium.WebDriver.UnpackAndThrowOnError(Response errorResponse, String commandToExecute)&#xD;
+   at OpenQA.Selenium.WebDriver.ExecuteAsync(String driverCommandToExecute, Dictionary`2 parameters)&#xD;
+   at OpenQA.Selenium.WebDriver.Execute(String driverCommandToExecute, Dictionary`2 parameters)&#xD;
+   at OpenQA.Selenium.WebDriver.StartSession(ICapabilities capabilities)&#xD;
+   at OpenQA.Selenium.WebDriver..ctor(ICommandExecutor executor, ICapabilities capabilities)&#xD;
+   at OpenQA.Selenium.Chromium.ChromiumDriver..ctor(ChromiumDriverService service, ChromiumOptions options, TimeSpan commandTimeout)&#xD;
+   at OpenQA.Selenium.Chrome.ChromeDriver..ctor(ChromeDriverService service, ChromeOptions options, TimeSpan commandTimeout)&#xD;
+   at OpenQA.Selenium.Chrome.ChromeDriver..ctor(ChromeOptions options)&#xD;
+   at OpenQA.Selenium.Chrome.ChromeDriver..ctor()&#xD;
+   at SauceDemo.Exam.De11.Tests.LegacyBugDetectionTests.Setup() in C:\Users\sukap\OneDrive\Documents\GitHub\Bai-thi-nhom-8-de-so-11\Source gốc\StarterCode_De_11\SauceDemo.Exam.De11\Tests\LegacyBugDetectionTests.cs:line 15&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="CheckImages_Legacy" storage="c:\users\sukap\onedrive\documents\github\bai-thi-nhom-8-de-so-11\source gốc\startercode_de_11\saucedemo.exam.de11\bin\debug\net8.0\saucedemo.exam.de11.dll" id="eadc418e-a36a-4222-76b3-f46fb0b680db">
+      <Execution id="7324e412-b719-4c29-a541-ff79f7cc4f50" />
+      <TestMethod codeBase="C:\Users\sukap\OneDrive\Documents\GitHub\Bai-thi-nhom-8-de-so-11\Source gốc\StarterCode_De_11\SauceDemo.Exam.De11\bin\Debug\net8.0\SauceDemo.Exam.De11.dll" adapterTypeName="executor://nunit3testexecutor/" className="SauceDemo.Exam.De11.Tests.LegacyBugDetectionTests" name="CheckImages_Legacy" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="eadc418e-a36a-4222-76b3-f46fb0b680db" executionId="7324e412-b719-4c29-a541-ff79f7cc4f50" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.6.0.0: Test execution started&#xD;
+Running all tests in C:\Users\sukap\OneDrive\Documents\GitHub\Bai-thi-nhom-8-de-so-11\Source gốc\StarterCode_De_11\SauceDemo.Exam.De11\bin\Debug\net8.0\SauceDemo.Exam.De11.dll&#xD;
+   NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 57117&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 57117.&#xD;
+NUnit Adapter 4.6.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
