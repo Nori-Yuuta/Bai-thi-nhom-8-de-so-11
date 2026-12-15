@@ -1,0 +1,35 @@
+# TODO (Thành viên 4 - Y9):
+# Hoàn thiện workflow này để tự động chạy test trên GitHub Actions khi push và mở Pull Request vào main.
+# Lưu ý: chạy Chrome headless (HEADLESS=true), xuất file báo cáo .trx và upload artifact.
+name: Automated Tests CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore & Build
+        run: dotnet build --configuration Release
+
+      - name: Run NUnit Tests (Headless)
+        env:
+          HEADLESS: "true"
+        run: >
+          dotnet test --no-build --configuration Release
+          --logger "trx;LogFileName=test-results.trx"
+          --results-directory ./TestResults
+
+      # TODO: Thêm bước actions/upload-artifact@v4 để đính kèm TestResults và screenshots khi có lỗi
